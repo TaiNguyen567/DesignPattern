@@ -1,0 +1,23 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+interface toKenizer{
+    List<String> tokenizer
+}
+class Tachtu{
+    String s
+}
+abstract class TokenDecorator{
+    List<String> tokendecorator
+}
+class Loaibotudung{
+    List<String> tokenizer
+}
+class Loaibodaucau{}
+TokenDecorator <-- Loaibotudung
+TokenDecorator <-- Loaibodaucau
+toKenizer <-- Tachtu
+toKenizer <-- TokenDecorator
+
+
+@enduml

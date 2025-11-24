@@ -1,0 +1,16 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+abstract class NhanVienF88{
+    String chucvu, ten
+    int hanMucDuyetVay
+    void {abstract} duyetchoVay(int khoanvay)
+    NhanVienF88 {abstract} capTren(NhanVienF88 capTren)
+}
+class ChuTich
+class NhanVienChoVayF88
+NhanVienF88 <|-- ChuTich
+NhanVienF88 <|-- NhanVienChoVayF88
+NhanVienChoVayF88 --> NhanVienF88 : capTren
+
+@enduml

@@ -1,0 +1,32 @@
+@startuml CompositePattern_CayThuMuc
+
+abstract class AbstractFile{
+    String name, dateCreated
+    String path
+    + AbstractFile(String name, String dateCreated)
+    + {abstract} String getTreeFolder()
+    + String getPath()
+    + {abstract} addItem(AbstractFile item)
+    + {abstract} removeItem(AbstractFile item)
+}
+note left of AbstractFile::getPath
+    Trả về giá trị biến path
+end note
+
+note right of AbstractFile
+    - Hàm khởi tạo:
+    Khởi tạo 2 biến name và dateCreated
+    Gán giá trị name cho path
+end note
+class File{}
+note right of File
+    getTreeFolder: Trả về biến name
+end note
+
+
+class Folder{}
+AbstractFile <|-- File
+AbstractFile <|-- Folder
+Folder *--> "file" AbstractFile
+
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+abstract class KHHT{
+    String ten
+    + {abstract} int getsoTC()
+    + {abstract} int gethocPhi()
+    + {abstract} String getStringTreeBuilder
+}
+class KHHTChung{
+
+}
+class Monhoc
+KHHTChung --|> KHHT
+Monhoc --|> KHHT
+KHHTChung *--> KHHT
+
+@enduml

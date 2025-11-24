@@ -1,0 +1,24 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+class TiGia{
+    + void attach (TiGiaListener listener)
+    + void detach (TiGiaListener listener)
+    + void thaydoiTiGia (float delta)
+}
+interface TiGiaListener{
+    void listen(float delta)
+}
+
+abstract class NhaDauTu
+class NhaDauTuA
+class NhaDauTuB
+
+TiGiaListener<|... NhaDauTu
+TiGia o--> TiGiaListener : listener
+NhaDauTu --> TiGia : tigia
+'phát sinh theo từng bài
+NhaDauTu <|-- NhaDauTuA
+NhaDauTu <|-- NhaDauTuB
+
+@enduml

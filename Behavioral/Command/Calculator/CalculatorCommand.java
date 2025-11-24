@@ -1,0 +1,34 @@
+package Behavioral.Command.Calculator;
+
+class CalculatorCommand implements ICommand {
+    char operator;
+    float operand;
+    CommandHandler handler;
+
+    public CalculatorCommand(char operator, float operand, CommandHandler handler) {
+        this.operator = operator;
+        this.operand = operand;
+        this.handler = handler;
+    }
+
+    @Override
+    public void execute() {
+        handler.handle(operator, operand);
+    }
+
+    @Override
+    public void unexecute() {
+        handler.handle(undoOperator(), operand);
+    }
+
+    private char undoOperator() {
+        switch (operator) {
+            case '+': return '-';
+            case '-': return '+';
+            case 'x': return '/';
+            case '/': return 'x';
+        }
+        return '=';
+    }
+}
+

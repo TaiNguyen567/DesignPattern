@@ -1,0 +1,33 @@
+@startuml
+
+class MyStream<T>{
+    + void addEvent(T t)
+    + void addListenner(MyStreamListener listener)
+    + void removeListenner(MyStreamListener listener)
+}
+interface MyStreamListener<T>{
+    + void listen(T t)
+}
+class MonHoc
+class Client
+
+class DataAccess {
+    - List<MonHoc> listMH
+    + add(MonHoc m)
+    + delete(MonHoc m)
+}
+note right of DataAccess
+    <b>MyStream<List<MonHoc>> stream</b>
+    --
+    phương thức add(MonHoc m):
+    1. Thêm m vào listMH
+    2. gọi phương thức addEvent trên stream
+       để thêm listMH vào stream
+end note
+
+MyStream o--> MyStreamListener : listener
+Client --> MyStream : stream
+Client ..|> MyStreamListener
+DataAccess --> MyStream : stream
+
+@enduml

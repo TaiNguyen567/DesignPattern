@@ -1,0 +1,23 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+'SingleTon
+class DataAccess{
+    - {static} DataAccess instance
+    - List<SanPham> sps
+    - DataAccess()
+    + void them(SanPham sps)
+    + {static} DataAccess getIntance()
+}
+
+class SanPham{
+    - String masp, tensp
+    - int sl
+    - long dongia
+
+    + void xoa(SanPham sps))
+    + void sua(SanPham sps))
+}
+DataAccess *--> SanPham
+'Khacs nhau giua * vaf o neu data bi huy thi Sanpham bi huy theo con "o" thi sanpham van con nguyen
+@enduml

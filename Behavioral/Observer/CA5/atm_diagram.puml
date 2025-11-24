@@ -1,0 +1,23 @@
+@startuml
+
+class ATM{
+    + void withdraw(int amount)
+    + void receiveCard(ATMListener)
+    + void returnCard(ATMListener)
+}
+interface ATMListener{
+    + bool checkBalance(int amount)
+    + void message(int amount, bool b)
+
+}
+class Account{
+    - int balance
+    + void insertCard()
+    + void receiveCard()
+}
+
+ATM o--> ATMListener : listener
+Account --> ATM : atm
+Account ..|> ATMListener
+
+@enduml

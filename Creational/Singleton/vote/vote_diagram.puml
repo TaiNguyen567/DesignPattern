@@ -1,0 +1,22 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+class Election{
+    - {static} Election instance
+    - int Trunmp, Biden
+    - Election()
+    + {static} Election getinstance()
+    + void vote (Candidate c)
+}
+class User{
+    - string id
+    + void vote (Candidate c)
+}
+enum Candidate{
+    Trunmp, Biden
+}
+User ..> Election
+User ..> Candidate
+Election ..> Candidate
+
+@enduml
